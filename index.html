@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de Tono de Piel | Análisis Profesional</title>
+<style>
+/* ==================== Variables y Reset ==================== */
+:root {
+  --primary: #0052CC;
+  --primary-dark: #003D99;
+  --secondary: #6366F1;
+  --accent: #10B981;
+  --bg-main: #0A0E1A;
+  --bg-card: #141824;
+  --bg-elevated: #1A1F2E;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --glass: rgba(20, 24, 36, 0.8);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #0A0E1A 0%, #141824 50%, #0F1419 100%);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* ==================== Layout Principal ==================== */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+/* ==================== Header ==================== */
+.header {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.logo::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+.logo svg {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.header-text h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+  background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-text p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.status-bar {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-card);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.status-dot.active {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ==================== Grid Layout ==================== */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+@media (max-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== Cards ==================== */
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.card-header {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.card-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.card-body {
+  padding: var(--spacing-lg);
+}
+
+/* ==================== Video Container ==================== */
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: linear-gradient(135deg, rgba(15, 20, 35, 0.9), rgba(20, 24, 36, 0.95));
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--border);
+}
+
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1);
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scan-frame {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  width: 240px;
+  height: 180px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.3), inset 0 0 40px rgba(16, 185, 129, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scan-frame::before, .scan-frame::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+}
+
+.scan-frame::before {
+  top: -2px; left: 20px; right: 20px;
+  height: 2px;
+}
+
+.scan-frame::after {
+  bottom: -2px; left: 20px; right: 20px;
+  height: 2px;
+}
+
+.scan-text {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.3;
+  animation: scanAnimation 2.5s ease-in-out infinite;
+}
+
+@keyframes scanAnimation {
+  0%, 100% { top: 0; opacity: 0; }
+  10% { opacity: 0.3; }
+  50% { top: 100%; opacity: 0.3; }
+  90% { opacity: 0; }
+}
+
+.video-controls {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  pointer-events: all;
+}
+
+.video-hint {
+  position: absolute;
+  bottom: var(--spacing-md);
+  left: var(--spacing-md);
+  right: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: rgba(20, 24, 36, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ==================== Buttons ==================== */
+.btn {
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 82, 204, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-card);
+  border-color: var(--border-hover);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), #059669);
+  color: white;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px dashed var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.btn-group {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-md);
+}
+
+/* ==================== Results Panel ==================== */
+.color-swatch {
+  width: 100%;
+  height: 140px;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #000000 100%);
+}
+
+.color-swatch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 70%, rgba(0, 0, 0, 0.3));
+}
+
+.results-meta {
+  margin-top: var(--spacing-md);
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.meta-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.meta-value {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+}
+
+.tone-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: white;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==================== Joke Box ==================== */
+.joke-container {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(16, 185, 129, 0.05));
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.joke-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.5;
+}
+
+.joke-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.custom-joke-section {
+  margin-top: var(--spacing-lg);
+}
+
+.input-group {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+}
+
+.input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.1);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: var(--spacing-xs);
+  padding-left: 4px;
+}
+
+/* ==================== Palette List ==================== */
+.palette-section {
+  margin-top: var(--spacing-lg);
+}
+
+.section-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-xs);
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 8px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.palette-item:hover {
+  background: var(--bg-card);
+  border-color: var(--border-hover);
+}
+
+.palette-color {
+  width: 28px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.palette-name {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* ==================== Footer ==================== */
+.footer {
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.footer-icon {
+  color: var(--accent);
+}
+
+/* ==================== Utilities ==================== */
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-md);
+  }
+  
+  .header-text h1 {
+    font-size: 1.5rem;
+  }
+  
+  .video-container {
+    height: 400px;
+  }
+  
+  .scan-frame {
+    width: 200px;
+    height: 150px;
+  }
+  
+  .palette-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .status-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>Detector de Tono de Piel</h1>
+        <p>Análisis cromático profesional con tecnología de visión computacional. Seguro, privado y con resultados precisos en tiempo real.</p>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div class="status-indicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Cámara desactivada</span>
+      </div>
+      <div class="status-indicator">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>100% Local • Sin Envío de Datos</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid -->
+  <div class="main-grid">
+    <!-- Left: Camera Section -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Captura en Vivo</h2>
+        <p class="card-subtitle">Active la cámara y posicione la piel dentro del marco verde</p>
+      </div>
+      <div class="card-body">
+        <div class="video-container">
+          <video id="video" autoplay playsinline></video>
+          <div class="video-overlay">
+            <div class="scan-frame">
+              <span class="scan-text">Zona de Análisis</span>
+            </div>
+            <div class="scan-line" style="animation-delay: 0s"></div>
+            <div class="scan-line" style="animation-delay: 0.8s"></div>
+            <div class="scan-line" style="animation-delay: 1.6s"></div>
+          </div>
+          <div class="video-controls">
+            <button class="btn btn-primary" id="startBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              Activar Cámara
+            </button>
+            <button class="btn btn-ghost" id="stopBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+              </svg>
+              Detener
+            </button>
+            <button class="btn btn-secondary" id="toggleMirror">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="17 1 21 5 17 9"/>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                <polyline points="7 23 3 19 7 15"/>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+              </svg>
+              Voltear
+            </button>
+          </div>
+          <div class="video-hint">
+            💡 <strong>Consejo:</strong> Use luz natural indirecta. Posicione el antebrazo para mejores resultados.
+          </div>
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-accent" id="analyzeBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Analizar Tono Completo
+          </button>
+          <button class="btn btn-secondary" id="quickBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            Análisis Rápido
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Results Section -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Resultados del Análisis</h2>
+        <p class="card-subtitle">Información cromática detallada</p>
+      </div>
+      <div class="card-body">
+        <div class="color-swatch" id="swatch"></div>
+        
+        <div class="results-meta">
+          <div class="meta-item">
+            <span class="meta-label">Clasificación</span>
+            <span class="tone-badge" id="toneName">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">RGB</span>
+            <span class="meta-value" id="rgb">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">HEX</span>
+            <span class="meta-value" id="hex">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">CIELAB</span>
+            <span class="meta-value" id="lab">—</span>
+          </div>
+        </div>
+
+        <div class="joke-container">
+          <div class="joke-text" id="jokeText">✨ Listo para mostrar un mensaje amigable</div>
+          <div class="joke-hint" id="jokeHint">El mensaje cambia según el tono detectado (siempre respetuoso)</div>
+        </div>
+
+        <div class="custom-joke-section">
+          <label class="section-title">Mensaje Personalizado</label>
+          <div class="input-group">
+            <input 
+              type="text" 
+              class="input" 
+              id="customJoke" 
+              placeholder="Escribe un mensaje positivo..."
+              maxlength="120"
+            >
+            <button class="btn btn-primary" id="saveJoke">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+              </svg>
+              Guardar
+            </button>
+          </div>
+          <div class="note">⚠️ Se filtran automáticamente expresiones inapropiadas</div>
+        </div>
+
+        <div class="palette-section">
+          <div class="section-title">Paleta de Referencia</div>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <svg class="footer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span><strong>Privacidad garantizada:</strong> Todo el procesamiento se realiza localmente en su navegador. No se almacena ni transmite ninguna información.</span>
+    </div>
+  </footer>
+</div>
+
+<canvas id="canvas" style="display:none"></canvas>
+
+<script>
+// ==================== Configuración y Utilidades ====================
+const CONFIG = {
+  blacklist: ['negro', 'nigger', 'negr@', 'nigga', 'mongolo', 'mongol', 'indio', 'judio', 'judío'],
+  scanArea: { width: 240, height: 180, centerY: 0.38 },
+  quickScan: { width: 200, height: 140, centerY: 0.42 }
+};
+
+const palette = [
+  { name: "Muy Claro (Frío)", hex: "#F6E4D9" },
+  { name: "Muy Claro (Cálido)", hex: "#F0D2B6" },
+  { name: "Claro", hex: "#E4BFA0" },
+  { name: "Medio Claro", hex: "#C99A78" },
+  { name: "Medio", hex: "#A56D48" },
+  { name: "Medio Oscuro", hex: "#7D4B2F" },
+  { name: "Oscuro", hex: "#5A321D" },
+  { name: "Muy Oscuro", hex: "#341F12" }
+];
+
+const friendlyMessages = [
+  "¡Ese tono brilla con luz propia! ✨",
+  "¡Perfecto para cualquier estilo! 🎨",
+  "Un tono con carácter único 🌟",
+  "¡Elegancia en cada tonalidad! 💎",
+  "Ese tono tiene presencia especial ⭐",
+  "¡Un tono lleno de personalidad! 🎭",
+  "Perfecto balance y armonía 🎪",
+  "¡Ese tono es pura distinción! 👑"
+];
+
+// Conversión de color
+function srgbToLinear(v) {
+  v /= 255;
+  return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+}
+
+function linearToXyz(r, g, b) {
+  const x = r * 0.4124564 + g * 0.3575761 + b * 0.1804375;
+  const y = r * 0.2126729 + g * 0.7151522 + b * 0.0721750;
+  const z = r * 0.0193339 + g * 0.1191920 + b * 0.9503041;
+  return { x, y, z };
+}
+
+function xyzToLab(x, y, z) {
+  const xr = x / 0.95047, yr = y / 1.00000, zr = z / 1.08883;
+  const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t + 16 / 116);
+  const fx = f(xr), fy = f(yr), fz = f(zr);
+  return {
+    L: Math.max(0, 116 * fy - 16),
+    a: 500 * (fx - fy),
+    b: 200 * (fy - fz)
+  };
+}
+
+function rgbToLab(r, g, b) {
+  const lr = srgbToLinear(r);
+  const lg = srgbToLinear(g);
+  const lb = srgbToLinear(b);
+  const xyz = linearToXyz(lr, lg, lb);
+  return xyzToLab(xyz.x, xyz.y, xyz.z);
+}
+
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+function deltaE76(lab1, lab2) {
+  const dL = lab1.L - lab2.L;
+  const da = lab1.a - lab2.a;
+  const db = lab1.b - lab2.b;
+  return Math.sqrt(dL * dL + da * da + db * db);
+}
+
+function containsOffensive(text) {
+  if (!text) return false;
+  const lower = text.toLowerCase();
+  return CONFIG.blacklist.some(word => lower.includes(word));
+}
+
+// Preparar paleta con Lab
+palette.forEach(p => {
+  const hex = p.hex.replace('#', '');
+  const r = parseInt(hex.substr(0, 2), 16);
+  const g = parseInt(hex.substr(2, 2), 16);
+  const b = parseInt(hex.substr(4, 2), 16);
+  p.rgb = { r, g, b };
+  p.lab = rgbToLab(r, g, b);
+});
+
+// ==================== UI Elements ====================
+const elements = {
+  video: document.getElementById('video'),
+  canvas: document.getElementById('canvas'),
+  startBtn: document.getElementById('startBtn'),
+  stopBtn: document.getElementById('stopBtn'),
+  toggleMirror: document.getElementById('toggleMirror'),
+  analyzeBtn: document.getElementById('analyzeBtn'),
+  quickBtn: document.getElementById('quickBtn'),
+  statusDot: document.getElementById('statusDot'),
+  statusText: document.getElementById('statusText'),
+  swatch: document.getElementById('swatch'),
+  toneName: document.getElementById('toneName'),
+  rgb: document.getElementById('rgb'),
+  hex: document.getElementById('hex'),
+  lab: document.getElementById('lab'),
+  jokeText: document.getElementById('jokeText'),
+  jokeHint: document.getElementById('jokeHint'),
+  customJoke: document.getElementById('customJoke'),
+  saveJoke: document.getElementById('saveJoke'),
+  paletteGrid: document.getElementById('paletteGrid')
+};
+
+let stream = null;
+let mirrored = true;
+const ctx = elements.canvas.getContext('2d');
+
+// ==================== Render Palette ====================
+palette.forEach(p => {
+  const item = document.createElement('div');
+  item.className = 'palette-item';
+  item.innerHTML = `
+    <div class="palette-color" style="background: ${p.hex}"></div>
+    <div class="palette-name">${p.name}</div>
+  `;
+  elements.paletteGrid.appendChild(item);
+});
+
+// ==================== Camera Functions ====================
+function updateStatus(active) {
+  if (active) {
+    elements.statusDot.classList.add('active');
+    elements.statusText.textContent = 'Cámara activa';
+  } else {
+    elements.statusDot.classList.remove('active');
+    elements.statusText.textContent = 'Cámara desactivada';
+  }
+}
+
+async function startCamera() {
+  if (stream) return;
+  
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false
+    });
+    
+    elements.video.srcObject = stream;
+    await elements.video.play();
+    
+    elements.canvas.width = elements.video.videoWidth || 1280;
+    elements.canvas.height = elements.video.videoHeight || 720;
+    
+    updateStatus(true);
+    elements.startBtn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      Cámara Activa
+    `;
+  } catch (err) {
+    console.error('Error al acceder a la cámara:', err);
+    alert('⚠️ No se pudo acceder a la cámara.\n\nVerifique que:\n• Ha dado permisos de cámara\n• Está usando HTTPS o localhost\n• Ninguna otra app está usando la cámara');
+  }
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    elements.video.srcObject = null;
+    updateStatus(false);
+    elements.startBtn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      Activar Cámara
+    `;
+  }
+}
+
+function toggleMirror() {
+  mirrored = !mirrored;
+  elements.video.style.transform = mirrored ? 'scaleX(-1)' : 'scaleX(1)';
+}
+
+// ==================== Analysis Functions ====================
+function analyzeTone(config) {
+  if (!elements.video || elements.video.readyState < 2) {
+    alert('⚠️ Por favor, active la cámara primero.');
+    return null;
+  }
+  
+  const vw = elements.video.videoWidth;
+  const vh = elements.video.videoHeight;
+  const { width, height, centerY } = config;
+  
+  const cx = Math.round(vw / 2 - width / 2);
+  const cy = Math.round(vh * centerY - height / 2);
+  
+  elements.canvas.width = vw;
+  elements.canvas.height = vh;
+  ctx.drawImage(elements.video, 0, 0, vw, vh);
+  
+  const imageData = ctx.getImageData(cx, cy, width, height);
+  const data = imageData.data;
+  
+  let r = 0, g = 0, b = 0, count = 0;
+  
+  // Filtrar píxeles extremos
+  for (let i = 0; i < data.length; i += 4) {
+    const rr = data[i], gg = data[i + 1], bb = data[i + 2];
+    const lum = 0.299 * rr + 0.587 * gg + 0.114 * bb;
+    
+    if (lum >= 18 && lum <= 245) {
+      r += rr;
+      g += gg;
+      b += bb;
+      count++;
+    }
+  }
+  
+  // Si se filtraron todos, usar todos los píxeles
+  if (count === 0) {
+    for (let i = 0; i < data.length; i += 4) {
+      r += data[i];
+      g += data[i + 1];
+      b += data[i + 2];
+      count++;
+    }
+  }
+  
+  const avgR = Math.round(r / count);
+  const avgG = Math.round(g / count);
+  const avgB = Math.round(b / count);
+  
+  const lab = rgbToLab(avgR, avgG, avgB);
+  
+  // Encontrar el tono más cercano
+  let bestMatch = null;
+  let bestDistance = Infinity;
+  
+  for (const p of palette) {
+    const distance = deltaE76(lab, p.lab);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      bestMatch = p;
+    }
+  }
+  
+  return {
+    rgb: { r: avgR, g: avgG, b: avgB },
+    lab,
+    match: bestMatch,
+    distance: bestDistance
+  };
+}
+
+function displayResults(result) {
+  if (!result) return;
+  
+  const { rgb, lab, match, distance } = result;
+  const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+  
+  // Actualizar swatch con gradiente
+  elements.swatch.style.background = `linear-gradient(135deg, ${hex} 0%, ${match.hex} 100%)`;
+  
+  // Actualizar información
+  elements.toneName.textContent = match.name;
+  elements.rgb.textContent = `${rgb.r}, ${rgb.g}, ${rgb.b}`;
+  elements.hex.textContent = hex;
+  elements.lab.textContent = `L=${lab.L.toFixed(0)} a=${lab.a.toFixed(0)} b=${lab.b.toFixed(0)} • ΔE=${distance.toFixed(1)}`;
+  
+  // Mensaje amigable basado en el índice
+  const index = palette.indexOf(match);
+  elements.jokeText.textContent = friendlyMessages[index] || friendlyMessages[0];
+  elements.jokeHint.textContent = `Basado en el tono "${match.name}"`;
+}
+
+// ==================== Event Listeners ====================
+elements.startBtn.addEventListener('click', startCamera);
+elements.stopBtn.addEventListener('click', stopCamera);
+elements.toggleMirror.addEventListener('click', toggleMirror);
+
+elements.analyzeBtn.addEventListener('click', () => {
+  if (!stream) {
+    alert('⚠️ Primero debe activar la cámara.');
+    return;
+  }
+  
+  const confirmed = confirm('¿Desea analizar el tono de piel en la zona indicada?\n\nEl análisis es completamente local y privado.');
+  if (!confirmed) return;
+  
+  const result = analyzeTone(CONFIG.scanArea);
+  displayResults(result);
+});
+
+elements.quickBtn.addEventListener('click', () => {
+  if (!stream) {
+    alert('⚠️ Primero debe activar la cámara.');
+    return;
+  }
+  
+  const result = analyzeTone(CONFIG.quickScan);
+  displayResults(result);
+});
+
+elements.saveJoke.addEventListener('click', () => {
+  const text = elements.customJoke.value.trim();
+  
+  if (!text) {
+    alert('⚠️ Por favor, escriba un mensaje primero.');
+    return;
+  }
+  
+  if (text.length > 120) {
+    alert('⚠️ El mensaje es demasiado largo. Máximo 120 caracteres.');
+    return;
+  }
+  
+  if (containsOffensive(text)) {
+    alert('⚠️ El mensaje contiene expresiones inapropiadas.\n\nPor favor, use un lenguaje respetuoso y amigable.');
+    return;
+  }
+  
+  elements.jokeText.textContent = text;
+  elements.jokeHint.textContent = 'Mensaje personalizado guardado';
+  elements.customJoke.value = '';
+  
+  // Animación de confirmación
+  elements.saveJoke.innerHTML = `
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    ¡Guardado!
+  `;
+  
+  setTimeout(() => {
+    elements.saveJoke.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+        <polyline points="17 21 17 13 7 13 7 21"/>
+        <polyline points="7 3 7 8 15 8"/>
+      </svg>
+      Guardar
+    `;
+  }, 2000);
+});
+
+// ==================== Auto-start si hay permisos ====================
+(async function tryAutoStart() {
+  try {
+    const permission = await navigator.permissions.query({ name: 'camera' });
+    if (permission.state === 'granted') {
+      await startCamera();
+    }
+  } catch (err) {
+    // Ignorar errores de permisos
+  }
+})();
+</script>
+</body>
+</html>
